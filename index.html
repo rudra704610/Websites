@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPCCS Gandhinagar | BCA Semester-II Attendance & Timetable Portal</title>
+
+    <!-- Google Fonts: Outfit (Modern Academic Headings) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration: Strictly Pure White & Royal/Sky Blue (Zero Gold/Yellow/Dark) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Outfit"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ice: {
+                            50: '#FFFFFF',
+                            100: '#F0F7FF', // Soft Ice Blue Background
+                            200: '#E0F2FE', // Light Sky Surface
+                            300: '#DBEAFE', // Subtle Blue Border
+                        },
+                        royal: {
+                            500: '#0284C7', // Sky Blue Accent
+                            600: '#1D4ED8', // Royal Blue Primary
+                            700: '#1E40AF', // Deep Royal Blue
+                            800: '#1E3A8A', // Navy Ink
+                        },
+                        ink: {
+                            900: '#0F172A',
+                            700: '#334155',
+                            500: '#64748B',
+                        }
+                    },
+                    boxShadow: {
+                        'blue-card': '0 10px 28px -10px rgba(29, 78, 216, 0.10)',
+                        'blue-btn': '0 6px 18px -4px rgba(29, 78, 216, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Blue & White Stylesheet -->
+    <style>
+        body {
+            background-color: #F0F7FF;
+            color: #0F172A;
+        }
+
+        ::selection {
+            background-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F0F7FF;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #BFDBFE;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284C7;
+        }
+
+        .text-royal-gradient {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0284C7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-royal {
+            background: linear-gradient(135deg, #0284C7 0%, #1D4ED8 60%, #1E40AF 100%);
+            color: #FFFFFF;
+            transition: all 0.2s ease;
+        }
+
+        .btn-royal:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.38);
+            filter: brightness(1.05);
+        }
+
+        .blue-card {
+            background-color: #FFFFFF;
+            border: 1px solid #DBEAFE;
+            box-shadow: 0 10px 28px -10px rgba(29, 78, 216, 0.08);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .blue-card:hover {
+            border-color: #7DD3FC;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg, #F0F7FF 0%, #E0F2FE 100%);
+            border-left: 4px solid #1D4ED8;
+            color: #1E3A8A;
+            font-weight: 700;
+        }
+
+        .page-section {
+            animation: fadeSlideUp 0.25s ease forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-ice-100 text-ink-900 font-sans antialiased min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE HEADER & DRAWER BACKDROP                                       -->
+    <!-- ===================================================================== -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-ink-900/40 backdrop-blur-xs z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <header class="lg:hidden flex items-center justify-between px-4 py-3.5 bg-white border-b border-ice-300 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl btn-royal flex items-center justify-center font-display font-bold text-base shadow-blue-btn">
+                BP
+            </div>
+            <div>
+                <h1 class="font-display font-bold text-base text-royal-gradient leading-none">BPCCS Gandhinagar</h1>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-ink-500 mt-0.5">BCA Sem-II Portal</p>
+            </div>
+        </div>
+        <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-ice-100 border border-ice-300 text-royal-700" aria-label="Toggle Menu">
+            <i class="ph ph-list text-xl"></i>
+        </button>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- LEFT SIDEBAR NAVIGATION                                               -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-ice-300 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+        <div>
+            <!-- College Brand Crest -->
+            <div class="p-6 border-b border-ice-300 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl btn-royal flex items-center justify-center text-white text-xl shadow-blue-btn shrink-0">
+                        <i class="ph-fill ph-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg text-royal-gradient block leading-tight">BPCCS</span>
+                        <span class="text-[11px] font-semibold text-ink-500 block">BCA • Gandhinagar</span>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden text-ink-500 hover:text-ink-900 p-1">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Academic Term Pill -->
+            <div class="px-5 pt-4 pb-2">
+                <div class="p-3 rounded-xl bg-ice-100 border border-ice-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-royal-600">Academic Term</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    </div>
+                    <p id="sidebar-term-text" class="text-xs font-bold text-ink-900 mt-0.5">BCA Sem-II (2026–2027)</p>
+                    <p class="text-[11px] text-ink-500 mt-0.5">Divisions: 2-A to 2-E</p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Menu -->
+            <nav class="px-3 py-3 space-y-1" aria-label="Main Menu">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-ink-500 mb-2">Campus Navigation</p>
+
+                <button onclick="switchPage('home')" data-page="home" class="nav-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <i class="ph ph-house text-lg text-royal-600"></i>
+                    <span>Home / Overview</span>
+                </button>
+
+                <button onclick="switchPage('timetable')" data-page="timetable" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <i class="ph ph-calendar-dots text-lg text-royal-600"></i>
+                    <span>College Timetable</span>
+                </button>
+
+                <!-- Teacher & Owner Only: Mark Attendance -->
+                <button id="nav-attendance" onclick="switchPage('attendance')" data-page="attendance" class="nav-link hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <i class="ph ph-check-square-offset text-lg text-royal-600"></i>
+                    <span>Mark Attendance</span>
+                </button>
+
+                <!-- Teacher & Owner Only: Classes & Student Approvals -->
+                <button id="nav-approvals" onclick="switchPage('approvals')" data-page="approvals" class="nav-link hidden w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <span class="flex items-center gap-3">
+                        <i class="ph ph-user-check text-lg text-royal-600"></i>
+                        <span>Classes & Approvals</span>
+                    </span>
+                    <span id="nav-pending-badge" class="hidden px-2 py-0.5 rounded-full bg-royal-600 text-white text-[10px] font-bold">0</span>
+                </button>
+
+                <!-- Teacher & Owner: Student Records & CSV | Student: My Attendance -->
+                <button id="nav-records" onclick="switchPage('records')" data-page="records" class="nav-link hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <i class="ph ph-file-csv text-lg text-royal-600"></i>
+                    <span id="nav-records-label">Student Records & CSV</span>
+                </button>
+
+                <!-- Super Admin / Owner ONLY: Owner Control -->
+                <button id="nav-owner" onclick="switchPage('owner')" data-page="owner" class="nav-link hidden w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-ink-700 hover:bg-ice-100 transition-all text-left">
+                    <span class="flex items-center gap-3">
+                        <i class="ph ph-crown text-lg text-royal-600"></i>
+                        <span>Owner Control</span>
+                    </span>
+                    <i class="ph-fill ph-shield-check text-xs text-royal-600"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Active Account Card -->
+        <div class="p-4 border-t border-ice-300 bg-ice-100/70">
+            <div class="p-3.5 rounded-xl bg-white border border-ice-300">
+                <div class="flex items-center gap-2.5">
+                    <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-ice-200 border border-ice-300 flex items-center justify-center text-royal-700 font-bold text-xs shrink-0">
+                        GU
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p id="sidebar-user-name" class="text-xs font-bold text-ink-900 truncate">Guest Visitor</p>
+                        <p id="sidebar-user-role" class="text-[11px] font-semibold text-royal-600 truncate">Public Timetable View</p>
+                    </div>
+                </div>
+                <div id="sidebar-account-actions" class="mt-3 flex gap-2">
+                    <button onclick="openAuthModal('login')" class="w-full py-2 px-3 rounded-lg btn-royal text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-sign-in"></i>
+                        <span>Account / Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE                                                        -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 min-w-0 flex flex-col">
+
+        <!-- Sticky Top Bar -->
+        <div class="bg-white border-b border-ice-300 px-5 lg:px-9 py-4 sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 text-xs text-ink-500">
+                    <span>BP College of Computer Studies (BCA)</span>
+                    <i class="ph ph-caret-right text-[10px] text-royal-600"></i>
+                    <span id="topbar-breadcrumb" class="font-semibold text-royal-600">Home / Overview</span>
+                </div>
+                <h2 id="topbar-title" class="font-display text-xl sm:text-2xl font-bold text-ink-900 mt-0.5">Home / Overview</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Role Status Badge -->
+                <div class="px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs font-semibold text-ink-700 flex items-center gap-2">
+                    <span id="topbar-role-dot" class="w-2 h-2 rounded-full bg-royal-500"></span>
+                    <span id="topbar-role-text">Guest Visitor • Sign in to access Portal</span>
+                </div>
+
+                <!-- Account / Login / Profile Controls -->
+                <div id="topbar-auth-buttons" class="flex items-center gap-2">
+                    <button onclick="openAuthModal('login')" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-blue-btn">
+                        <i class="ph-bold ph-user-circle"></i>
+                        <span>Account / Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Page Sections -->
+        <div class="p-5 lg:p-9 max-w-7xl w-full mx-auto flex-1">
+
+            <!-- =============================================================== -->
+            <!-- PAGE 1: HOME / OVERVIEW                                         -->
+            <!-- =============================================================== -->
+            <section id="view-home" class="page-section space-y-7">
+
+                <!-- Student Pending Approval Alert (Shown only when logged in as Pending Student) -->
+                <div id="home-student-pending-banner" class="hidden p-5 rounded-2xl bg-sky-50 border border-sky-300 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 border border-sky-300 flex items-center justify-center text-royal-600 shrink-0 mt-0.5">
+                            <i class="ph-fill ph-hourglass-high text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-royal-600 text-white text-[10px] font-bold uppercase tracking-wider">Approval Pending</span>
+                            <h4 id="pending-banner-heading" class="font-display text-base sm:text-lg font-bold text-ink-900 mt-1">
+                                Your request to join Class is awaiting Teacher Approval
+                            </h4>
+                            <p class="text-xs sm:text-sm text-ink-700 mt-0.5">
+                                Once your Class Teacher approves your request, you will be automatically added to the class attendance register and unlock your personal attendance dashboard.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openChangeClassModal()" class="px-4 py-2 rounded-xl bg-white border border-sky-300 text-xs font-bold text-royal-700 hover:bg-ice-100">
+                        Change Chosen Class
+                    </button>
+                </div>
+
+                <!-- Welcoming College Hero Card -->
+                <div class="blue-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-72 h-72 bg-ice-200/70 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice-100 border border-ice-300 text-royal-700 text-xs font-bold mb-3">
+                                <i class="ph-fill ph-buildings"></i>
+                                <span>KSV • Gandhinagar Campus</span>
+                            </div>
+                            <h3 id="home-college-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-ink-900 leading-snug">
+                                Bholabhai Patel College of Computer Studies (BCA)
+                            </h3>
+                            <p class="text-sm text-ink-500 mt-1.5 font-medium">
+                                S. V. Institute & S. K. Patel Institute of Computer Studies • <span id="home-sem-subtitle" class="text-royal-600 font-bold">BCA Semester-II (2026–2027)</span>
+                            </p>
+                            <p class="text-sm text-ink-700 mt-3 leading-relaxed">
+                                Official digital portal for class attendance, student registration with teacher approval, and weekly lecture schedules. New students can create an account, pick their division, and join automatically upon teacher approval.
+                            </p>
+                        </div>
+
+                        <div id="home-hero-actions" class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                            <button onclick="openAuthModal('signup')" class="btn-royal px-5 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-blue-btn">
+                                <i class="ph-bold ph-user-plus text-base"></i>
+                                <span>New Student Sign Up</span>
+                            </button>
+                            <button onclick="switchPage('timetable')" class="px-5 py-3 rounded-xl bg-ice-100 hover:bg-ice-200 text-royal-800 border border-ice-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                                <i class="ph-bold ph-calendar-dots text-base text-royal-600"></i>
+                                <span>View BCA Timetable</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Quick Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                    <div class="blue-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-ink-500">Approved Students</span>
+                            <div class="w-9 h-9 rounded-xl bg-ice-100 border border-ice-300 flex items-center justify-center text-royal-600">
+                                <i class="ph-fill ph-student text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="stat-approved-students" class="font-display text-3xl font-extrabold text-ink-900 mt-3">0</p>
+                        <p class="text-xs text-ink-500 mt-1">Active across all divisions</p>
+                    </div>
+
+                    <div class="blue-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-ink-500">Today's Attendance</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+                                <i class="ph-fill ph-check-circle text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="stat-today-pct" class="font-display text-3xl font-extrabold text-emerald-600 mt-3">0%</p>
+                        <p id="stat-today-sub" class="text-xs text-ink-500 mt-1">0 Present / 0 Approved</p>
+                    </div>
+
+                    <div class="blue-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-ink-500">Pending Approvals</span>
+                            <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-royal-500">
+                                <i class="ph-fill ph-user-circle-plus text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="stat-pending-count" class="font-display text-3xl font-extrabold text-royal-600 mt-3">0</p>
+                        <p class="text-xs text-ink-500 mt-1">Awaiting teacher approval</p>
+                    </div>
+
+                    <div class="blue-card rounded-2xl p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-ink-500">Active Divisions</span>
+                            <div class="w-9 h-9 rounded-xl bg-ice-100 border border-ice-300 flex items-center justify-center text-royal-700">
+                                <i class="ph-fill ph-chalkboard-teacher text-lg"></i>
+                            </div>
+                        </div>
+                        <p id="stat-active-classes" class="font-display text-3xl font-extrabold text-royal-700 mt-3">5</p>
+                        <p class="text-xs text-ink-500 mt-1">Managed by assigned faculty</p>
+                    </div>
+                </div>
+
+                <!-- Today's Ongoing Lectures Preview & Subject Full Form Reference Guide -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Today's Lectures Preview -->
+                    <div class="lg:col-span-6 blue-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-ink-900">Today's Lectures Preview</h4>
+                                <p class="text-xs text-ink-500">Scheduled lectures & lab sessions across divisions</p>
+                            </div>
+                            <select id="home-day-picker" onchange="renderHomeLectures()" class="px-3 py-1.5 rounded-lg bg-ice-100 border border-ice-300 text-xs font-bold text-royal-800 focus:outline-none">
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                            </select>
+                        </div>
+                        <div id="home-lectures-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Subject Full Form Reference Guide -->
+                    <div class="lg:col-span-6 blue-card rounded-2xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="w-8 h-8 rounded-lg bg-ice-100 border border-ice-300 flex items-center justify-center text-royal-600">
+                                <i class="ph-fill ph-book-open-text text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-ink-900">Subject Full Form Reference Guide</h4>
+                                <p class="text-xs text-ink-500">BCA Semester-II official subject codes & full names</p>
+                            </div>
+                        </div>
+                        <div id="home-subjects-guide" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================== -->
+            <!-- PAGE 2: COLLEGE TIMETABLE                                       -->
+            <!-- =============================================================== -->
+            <section id="view-timetable" class="page-section hidden space-y-6">
+
+                <!-- Filter Bar -->
+                <div class="blue-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-ink-500 mb-1">Select Division / Class</label>
+                            <select id="tt-class-filter" onchange="renderTimetablePage()" class="px-4 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm font-bold text-royal-800 focus:outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-ink-500 mb-1">Select Day</label>
+                            <select id="tt-day-filter" onchange="renderTimetablePage()" class="px-4 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm font-semibold text-ink-900 focus:outline-none">
+                                <option value="FULL">Full Week (Monday – Saturday)</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Owner Only: Add Lecture Slot -->
+                    <div id="tt-owner-add-btn" class="hidden">
+                        <button onclick="openAddLectureModal()" class="btn-royal px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-blue-btn">
+                            <i class="ph-bold ph-plus-circle text-base"></i>
+                            <span>Add Lecture Slot</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day-wise Cards Grid -->
+                <div id="tt-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Full Subject Directory -->
+                <div class="blue-card rounded-2xl p-6">
+                    <h4 class="font-display text-lg font-bold text-ink-900 mb-1">Subject Full Forms Directory (BCA Semester-II)</h4>
+                    <p class="text-xs text-ink-500 mb-4">Complete subject abbreviations from BPCCS Gandhinagar Timetable</p>
+                    <div id="tt-subject-directory" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================== -->
+            <!-- PAGE 3: MARK ATTENDANCE (TEACHER & OWNER ONLY)                  -->
+            <!-- =============================================================== -->
+            <section id="view-attendance" class="page-section hidden space-y-6">
+
+                <!-- Selection Header -->
+                <div class="blue-card rounded-2xl p-5 sm:p-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-ink-500 mb-1.5">1. Date</label>
+                            <input type="date" id="att-date" onchange="renderAttendanceRegister()" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-medium text-ink-900 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-ink-500 mb-1.5">2. Division / Class</label>
+                            <select id="att-class-select" onchange="onAttendanceClassChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-bold text-royal-800 focus:outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-ink-500 mb-1.5">3. Subject</label>
+                            <select id="att-subject-select" onchange="renderAttendanceRegister()" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-semibold text-ink-900 focus:outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-ink-500 mb-1.5">4. Quick Search</label>
+                            <input type="text" id="att-search-input" oninput="renderAttendanceRegister()" placeholder="Roll No. or Name..." class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Selected Subject Banner & Bulk Actions -->
+                    <div class="mt-5 pt-4 border-t border-ice-300 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-2.5 py-1 rounded-md bg-ice-100 border border-ice-300 font-bold text-royal-700">Subject:</span>
+                            <span id="att-subject-full-label" class="font-bold text-ink-900">PIPY — Programming in Python</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="markAllPresent()" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <i class="ph-bold ph-checks"></i>
+                                <span>Mark All Present</span>
+                            </button>
+                            <button onclick="saveAttendanceRegister()" class="btn-royal px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-blue-btn">
+                                <i class="ph-bold ph-floppy-disk"></i>
+                                <span>Save Attendance</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Roll Table -->
+                <div class="blue-card rounded-2xl overflow-hidden">
+                    <div class="px-6 py-3.5 bg-ice-100 border-b border-ice-300 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span>Approved Students: <strong id="att-stat-total" class="text-ink-900">0</strong></span>
+                            <span class="text-emerald-700">Present: <strong id="att-stat-present">0</strong></span>
+                            <span class="text-rose-700">Absent: <strong id="att-stat-absent">0</strong></span>
+                            <span class="text-sky-700">Late: <strong id="att-stat-late">0</strong></span>
+                            <span class="text-indigo-700">Leave: <strong id="att-stat-leave">0</strong></span>
+                        </div>
+                        <span class="text-ink-500">Only Teacher-Approved students appear here</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-white border-b border-ice-300 text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                                    <th class="py-3.5 px-5">Roll No.</th>
+                                    <th class="py-3.5 px-5">Student Name</th>
+                                    <th class="py-3.5 px-5 text-center">Attendance Status</th>
+                                    <th class="py-3.5 px-5">Cumulative %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="att-register-body" class="divide-y divide-ice-200 text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================== -->
+            <!-- PAGE 4: CLASSES & APPROVALS (TEACHER & OWNER ONLY)              -->
+            <!-- =============================================================== -->
+            <section id="view-approvals" class="page-section hidden space-y-6">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Left: Create Class & Active Classes List -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="blue-card rounded-2xl p-6">
+                            <h4 class="font-display text-lg font-bold text-ink-900 mb-1">Create New Class / Division</h4>
+                            <p class="text-xs text-ink-500 mb-4">New classes immediately appear in Student Sign Up so students can choose them.</p>
+
+                            <form onsubmit="handleCreateClass(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-ink-700 mb-1">Class / Division Name</label>
+                                    <input type="text" id="new-class-name" required placeholder="e.g., 2-F (CR-12) or BCA Sem-2 Batch A" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm text-ink-900 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-ink-700 mb-1">Assigned Class Teacher</label>
+                                    <select id="new-class-teacher" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm font-semibold text-ink-900 focus:outline-none">
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full btn-royal py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">
+                                    Create Class / Division
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="blue-card rounded-2xl p-6">
+                            <h4 class="font-display text-lg font-bold text-ink-900 mb-3">Active College Classes</h4>
+                            <div id="approvals-classes-list" class="space-y-2.5">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Pending Student Join Requests -->
+                    <div class="lg:col-span-7 blue-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between border-b border-ice-300 pb-4 mb-4">
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-ink-900">Student Join Requests (Approval Queue)</h4>
+                                <p class="text-xs text-ink-500">Approve students to automatically add them to their chosen class attendance sheet</p>
+                            </div>
+                            <span id="pending-queue-pill" class="px-3 py-1 rounded-full bg-ice-100 border border-ice-300 text-xs font-bold text-royal-700">0 Pending</span>
+                        </div>
+
+                        <div id="pending-requests-list" class="space-y-3">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- =============================================================== -->
+            <!-- PAGE 5: STUDENT RECORDS & CSV (TEACHER/OWNER) OR MY ATTENDANCE  -->
+            <!-- =============================================================== -->
+            <section id="view-records" class="page-section hidden space-y-6">
+
+                <!-- 5A. STUDENT PERSONAL DASHBOARD (Shown when logged in as Student) -->
+                <div id="student-personal-view" class="hidden space-y-6">
+                    <div class="blue-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ice-300 pb-5">
+                            <div>
+                                <span id="stu-dash-badge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">Approved Student</span>
+                                <h3 id="stu-dash-name" class="font-display text-2xl font-extrabold text-ink-900 mt-2">Student Name</h3>
+                                <p id="stu-dash-meta" class="text-xs sm:text-sm text-ink-500 mt-0.5">Roll No: 2A-01 • Class: 2-A (CR-3)</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openChangeClassModal()" class="px-4 py-2 rounded-xl bg-ice-100 hover:bg-ice-200 border border-ice-300 text-xs font-bold text-royal-700">
+                                    Change Class
+                                </button>
+                                <button onclick="openChangePasswordModal()" class="px-4 py-2 rounded-xl bg-white border border-ice-300 text-xs font-bold text-ink-700 hover:bg-ice-100">
+                                    Change Password
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Personal Attendance KPIs -->
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mt-6">
+                            <div class="p-4 rounded-xl bg-ice-100 border border-ice-300">
+                                <span class="text-xs font-bold text-ink-500">Overall Attendance</span>
+                                <p id="stu-dash-pct" class="font-display text-3xl font-extrabold text-royal-600 mt-1">0%</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-ice-300">
+                                <span class="text-xs font-bold text-ink-500">Classes Attended</span>
+                                <p id="stu-dash-attended" class="font-display text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-ice-300">
+                                <span class="text-xs font-bold text-ink-500">Classes Missed</span>
+                                <p id="stu-dash-missed" class="font-display text-3xl font-extrabold text-rose-600 mt-1">0</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-ice-300">
+                                <span class="text-xs font-bold text-ink-500">75% Eligibility</span>
+                                <p id="stu-dash-eligibility" class="text-sm font-bold text-emerald-700 mt-2">Eligible for Exam</p>
+                            </div>
+                        </div>
+
+                        <!-- Student's Class Lectures -->
+                        <div class="mt-6 pt-5 border-t border-ice-300">
+                            <h4 class="font-display text-base font-bold text-ink-900 mb-3">My Class Weekly Lectures</h4>
+                            <div id="stu-dash-lectures" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5B. TEACHER & OWNER STUDENT RECORDS + CSV EXPORT VIEW -->
+                <div id="staff-records-view" class="hidden space-y-6">
+                    <div class="blue-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3 flex-1">
+                            <div class="relative flex-1 min-w-[200px] max-w-xs">
+                                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500"></i>
+                                <input type="text" id="rec-search" oninput="renderStaffRecordsTable()" placeholder="Search Name or Roll No..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm text-ink-900 focus:outline-none">
+                            </div>
+
+                            <select id="rec-class-filter" onchange="renderStaffRecordsTable()" class="px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm font-bold text-royal-800 focus:outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+
+                            <select id="rec-shortage-filter" onchange="renderStaffRecordsTable()" class="px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs sm:text-sm font-medium text-ink-900 focus:outline-none">
+                                <option value="ALL">All Students</option>
+                                <option value="SAFE">Safe (≥ 75%)</option>
+                                <option value="SHORTAGE">Defaulter / Shortage (&lt; 75%)</option>
+                            </select>
+                        </div>
+
+                        <button onclick="downloadCSVReport()" class="btn-royal px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-blue-btn">
+                            <i class="ph-bold ph-download-simple text-base"></i>
+                            <span>Download CSV Report</span>
+                        </button>
+                    </div>
+
+                    <div class="blue-card rounded-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-ice-100 border-b border-ice-300 text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                                        <th class="py-3.5 px-5">Roll No.</th>
+                                        <th class="py-3.5 px-5">Student Name</th>
+                                        <th class="py-3.5 px-5">Division / Class</th>
+                                        <th class="py-3.5 px-5">Attended / Total</th>
+                                        <th class="py-3.5 px-5">Attendance %</th>
+                                        <th class="py-3.5 px-5">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rec-table-body" class="divide-y divide-ice-200 text-sm">
+                                    <!-- Rendered via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- =============================================================== -->
+            <!-- PAGE 6: OWNER CONTROL (SUPER ADMIN ONLY - EXCLUSIVE)            -->
+            <!-- =============================================================== -->
+            <section id="view-owner" class="page-section hidden space-y-6">
+
+                <!-- Owner Master Header -->
+                <div class="blue-card rounded-2xl p-6 bg-gradient-to-r from-white to-ice-100 border-royal-500/40 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-royal-600 text-white text-[10px] font-bold uppercase tracking-wider">Super Admin / Owner Exclusive</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-ink-900 mt-1">Master Website & Role Control Centre</h3>
+                        <p class="text-xs text-ink-600 mt-0.5">Teachers cannot access this page. Only you can promote/demote Teachers, reset passwords, delete accounts, and configure college rules.</p>
+                    </div>
+                    <button onclick="resetDemoPortal()" class="px-4 py-2 rounded-xl bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-bold">
+                        Reset Default Data
+                    </button>
+                </div>
+
+                <!-- 1. User & Role Management Table (Promote to Teacher / Demote to Student / Reset Password) -->
+                <div class="blue-card rounded-2xl overflow-hidden">
+                    <div class="p-6 border-b border-ice-300 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-ink-900">1. User Accounts & Role Permissions</h4>
+                            <p class="text-xs text-ink-500">Promote any user to Teacher, demote Teacher to Student, reset passwords, or remove accounts</p>
+                        </div>
+                        <input type="text" id="owner-user-search" oninput="renderOwnerPanel()" placeholder="Filter users..." class="px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs text-ink-900 focus:outline-none">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-ice-100 border-b border-ice-300 text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                                    <th class="py-3 px-5">Full Name</th>
+                                    <th class="py-3 px-5">Login ID / Roll No.</th>
+                                    <th class="py-3 px-5">Current Role</th>
+                                    <th class="py-3 px-5">Class / Approval</th>
+                                    <th class="py-3 px-5 text-right">Owner Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="owner-users-tbody" class="divide-y divide-ice-200 text-xs sm:text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. College Settings & Class Management -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- College Rules & Owner Password -->
+                    <div class="blue-card rounded-2xl p-6 space-y-4">
+                        <h4 class="font-display text-lg font-bold text-ink-900 border-b border-ice-200 pb-3">2. College Settings & Owner Password</h4>
+
+                        <div>
+                            <label class="block text-xs font-bold text-ink-700 mb-1">Owner Master Password</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="owner-pass-input" class="flex-1 px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm font-bold text-ink-900">
+                                <button onclick="updateOwnerPassword()" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold">Change</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-ink-700 mb-1">College Name</label>
+                            <input type="text" id="owner-college-input" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-ink-700 mb-1">Academic Term</label>
+                                <input type="text" id="owner-term-input" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-ink-700 mb-1">Min Attendance (%)</label>
+                                <input type="number" id="owner-minpct-input" min="50" max="95" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm font-bold text-ink-900">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button onclick="saveOwnerCollegeSettings()" class="btn-royal px-5 py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">
+                                Save College Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manage & Delete Classes -->
+                    <div class="blue-card rounded-2xl p-6 space-y-4">
+                        <h4 class="font-display text-lg font-bold text-ink-900 border-b border-ice-200 pb-3">3. Manage College Classes & Assigned Teachers</h4>
+                        <div id="owner-classes-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: UNIFIED ACCOUNT / LOGIN / STUDENT SIGN UP MODAL              -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-xs">
+        <div class="blue-card rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-ice-200 pb-3.5 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl btn-royal flex items-center justify-center text-white">
+                        <i class="ph-bold ph-shield-check text-lg"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-ink-900">Campus Portal Account</h3>
+                </div>
+                <button onclick="closeAuthModal()" class="text-ink-500 hover:text-ink-900 p-1">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Role Tabs: Student / Teacher / Owner / New Student Sign Up -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-ice-100 border border-ice-300 mb-5 text-xs font-bold">
+                <button type="button" onclick="switchAuthTab('student')" id="tab-auth-student" class="py-2 px-2 rounded-lg bg-white text-royal-700 shadow-xs">Student Login</button>
+                <button type="button" onclick="switchAuthTab('signup')" id="tab-auth-signup" class="py-2 px-2 rounded-lg text-ink-600 hover:text-royal-700">New Sign Up</button>
+                <button type="button" onclick="switchAuthTab('teacher')" id="tab-auth-teacher" class="py-2 px-2 rounded-lg text-ink-600 hover:text-royal-700">Teacher</button>
+                <button type="button" onclick="switchAuthTab('owner')" id="tab-auth-owner" class="py-2 px-2 rounded-lg text-ink-600 hover:text-royal-700">Owner</button>
+            </div>
+
+            <!-- FORM A: STUDENT LOGIN -->
+            <form id="form-student-login" onsubmit="handleStudentLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Student Roll Number (Login ID)</label>
+                    <input type="text" id="stu-login-id" required placeholder="e.g., 2A-01" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-semibold text-ink-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="stu-login-pass" required placeholder="Enter your password" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900 focus:outline-none">
+                        <button type="button" onclick="toggleInputEye('stu-login-pass', 'eye-stu')" class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-royal-600">
+                            <i id="eye-stu" class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-ink-500">Demo Student: Roll No. <strong>2A-01</strong> • Password: <strong>stu123</strong></p>
+                <button type="submit" class="w-full btn-royal py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">Sign In as Student</button>
+            </form>
+
+            <!-- FORM B: NEW STUDENT SIGN UP (CHOOSE CLASS -> TEACHER APPROVAL) -->
+            <form id="form-student-signup" onsubmit="handleStudentSignup(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Student Full Name</label>
+                    <input type="text" id="sig-name" required placeholder="e.g., Jaydeep Solanki" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Roll No. (Login ID)</label>
+                        <input type="text" id="sig-roll" required placeholder="e.g., 2A-15" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm font-semibold text-ink-900 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Create Password</label>
+                        <input type="password" id="sig-pass" required placeholder="Min 4 chars" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Choose Your Class / Division</label>
+                    <select id="sig-class" required class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-bold text-royal-800 focus:outline-none">
+                        <!-- Populated from classes created by Teachers/Owner -->
+                    </select>
+                    <p class="text-[11px] text-ink-500 mt-1">After signing up, your Class Teacher will approve your request to auto-add you into the class.</p>
+                </div>
+                <button type="submit" class="w-full btn-royal py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">Create Account & Request Approval</button>
+            </form>
+
+            <!-- FORM C: TEACHER LOGIN -->
+            <form id="form-teacher-login" onsubmit="handleTeacherLogin(event)" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Teacher Login ID / Initials</label>
+                    <input type="text" id="teach-login-id" required placeholder="e.g., HP, SC, PSP, BSP" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-semibold text-ink-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Teacher Password</label>
+                    <div class="relative">
+                        <input type="password" id="teach-login-pass" required placeholder="Enter Teacher password" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm text-ink-900 focus:outline-none">
+                        <button type="button" onclick="toggleInputEye('teach-login-pass', 'eye-teach')" class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-royal-600">
+                            <i id="eye-teach" class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-[11px] text-ink-500">Demo Teacher ID: <strong>HP</strong> (or SC / PSP / BSP) • Password: <strong>teach123</strong></p>
+                <button type="submit" class="w-full btn-royal py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">Sign In as Teacher</button>
+            </form>
+
+            <!-- FORM D: SUPER ADMIN / OWNER LOGIN (NO PASSWORD HINT) -->
+            <form id="form-owner-login" onsubmit="handleOwnerLogin(event)" class="hidden space-y-4">
+                <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 text-xs text-ink-700">
+                    <strong>Super Admin / Owner Access:</strong> Enter your private Master Owner password to unlock full website and role controls.
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Master Owner Password</label>
+                    <div class="relative">
+                        <input type="password" id="owner-login-pass" required placeholder="Enter Master Owner Password" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-semibold text-ink-900 focus:outline-none">
+                        <button type="button" onclick="toggleInputEye('owner-login-pass', 'eye-owner')" class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-royal-600" aria-label="Show or Hide Password">
+                            <i id="eye-owner" class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-royal py-2.5 rounded-xl text-xs font-bold shadow-blue-btn">Unlock Owner Control</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: CHANGE OWN PASSWORD (TEACHER & STUDENT)                      -->
+    <!-- ===================================================================== -->
+    <div id="change-pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-xs">
+        <div class="blue-card rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-ice-200 pb-3 mb-4">
+                <h3 class="font-display text-lg font-bold text-ink-900">Change My Password</h3>
+                <button onclick="closeChangePasswordModal()" class="text-ink-500 hover:text-ink-900"><i class="ph ph-x text-xl"></i></button>
+            </div>
+            <form onsubmit="handleSelfPasswordChange(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">New Password</label>
+                    <input type="password" id="self-new-pass" required minlength="4" placeholder="Enter new password" class="w-full px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2 rounded-xl bg-ice-100 text-xs font-bold">Cancel</button>
+                    <button type="submit" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: STUDENT CHANGE CLASS (RE-REQUESTS APPROVAL)                  -->
+    <!-- ===================================================================== -->
+    <div id="change-class-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-xs">
+        <div class="blue-card rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-ice-200 pb-3 mb-4">
+                <h3 class="font-display text-lg font-bold text-ink-900">Choose Another Class</h3>
+                <button onclick="closeChangeClassModal()" class="text-ink-500 hover:text-ink-900"><i class="ph ph-x text-xl"></i></button>
+            </div>
+            <form onsubmit="handleStudentChangeClass(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-ink-700 mb-1">Select Class / Division</label>
+                    <select id="stu-new-class-select" class="w-full px-3.5 py-2.5 rounded-xl bg-ice-100 border border-ice-300 text-sm font-bold text-royal-800"></select>
+                    <p class="text-[11px] text-ink-500 mt-1">Changing class sends a new approval request to that class's teacher.</p>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeChangeClassModal()" class="px-4 py-2 rounded-xl bg-ice-100 text-xs font-bold">Cancel</button>
+                    <button type="submit" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: ADD TIMETABLE LECTURE SLOT (OWNER ONLY)                      -->
+    <!-- ===================================================================== -->
+    <div id="add-lecture-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/50 backdrop-blur-xs">
+        <div class="blue-card rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-ice-200 pb-3 mb-4">
+                <h3 class="font-display text-lg font-bold text-ink-900">Add Timetable Lecture</h3>
+                <button onclick="closeAddLectureModal()" class="text-ink-500 hover:text-ink-900"><i class="ph ph-x text-xl"></i></button>
+            </div>
+            <form onsubmit="handleAddLectureSlot(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Division</label>
+                        <select id="lec-div" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Day</label>
+                        <select id="lec-day" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs font-bold">
+                            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                            <option>Thursday</option><option>Friday</option><option>Saturday</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Time Slot</label>
+                        <input type="text" id="lec-time" required placeholder="e.g., 2:00-3:00" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Subject Code</label>
+                        <select id="lec-code" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs font-bold">
+                            <option value="PIPY">PIPY</option><option value="DBMS">DBMS</option><option value="CSA">CSA</option>
+                            <option value="UIUX">UIUX</option><option value="FCEL">FCEL</option><option value="C">C</option>
+                            <option value="CONSM">CONSM</option><option value="SE">SE</option><option value="ES">ES</option>
+                            <option value="AIL">AIL</option><option value="CSL">CSL</option><option value="MENT">MENT</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Faculty Initials</label>
+                        <input type="text" id="lec-faculty" required placeholder="e.g., HP" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink-700 mb-1">Room / Lab</label>
+                        <input type="text" id="lec-room" required placeholder="e.g., CR-3 / LAB-7" class="w-full px-3 py-2 rounded-xl bg-ice-100 border border-ice-300 text-xs">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddLectureModal()" class="px-4 py-2 rounded-xl bg-ice-100 text-xs font-bold">Cancel</button>
+                    <button type="submit" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold">Add Slot</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC: 3-TIER ROLE CONTROL, APPROVALS & TIMETABLE          -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'bpccs_bca_3tier_portal_v1';
+
+        // Subject Full Forms Dictionary
+        const SUBJECT_FULL_FORMS = {
+            'PIPY': 'Programming in Python',
+            'DBMS': 'Database Management System',
+            'CSA': 'Computer System Architecture',
+            'UIUX': 'UI/UX Design',
+            'FCEL': 'Foundation Course in English Language',
+            'C': 'Programming in C',
+            'CONSM': 'Computer Oriented Numerical & Statistical Methods',
+            'SE': 'Software Engineering',
+            'ES': 'Environmental Studies',
+            'AIL': 'Artificial Intelligence Lab',
+            'CSL': 'Communication Skills Lab',
+            'MENT': 'Mentoring Session'
+        };
+
+        // Complete BCA Semester-II (2026-2027) Timetable Data
+        const INITIAL_TIMETABLE = {
+            '2-A CR-3': {
+                'Monday': [
+                    { time: '1:00-2:00', code: 'PIPY', faculty: 'NB', room: 'CR-3' }
+                ],
+                'Tuesday': [
+                    { time: '8:00-10:00', code: 'UIUX', faculty: 'JDP', room: 'LAB-7 (Batch A)' },
+                    { time: '10:00-11:00', code: 'CSA', faculty: 'HP', room: 'CR-3' },
+                    { time: '11:00-1:00', code: 'DBMS', faculty: 'JK', room: 'LAB-1 (Batch A)' },
+                    { time: '1:00-2:00', code: 'UIUX', faculty: 'JDP', room: 'CR-3' },
+                    { time: '2:00-3:00', code: 'PIPY', faculty: 'NB', room: 'CR-3' },
+                    { time: '3:00-4:00', code: 'MENT', faculty: 'DP', room: 'CR-3' }
+                ],
+                'Wednesday': [
+                    { time: '9:00-10:00', code: 'CSA', faculty: 'HP', room: 'CR-3' },
+                    { time: '10:00-11:00', code: 'AIL', faculty: 'PSP', room: 'CR-3' },
+                    { time: '11:00-1:00', code: 'DBMS', faculty: 'JK', room: 'LAB-1 (Batch A)' },
+                    { time: '1:00-2:00', code: 'FCEL', faculty: 'JJ', room: 'CR-3' }
+                ],
+                'Thursday': [
+                    { time: '9:00-10:00', code: 'CSA', faculty: 'HP', room: 'CR-3' },
+                    { time: '10:00-11:00', code: 'DBMS', faculty: 'JK', room: 'CR-3' },
+                    { time: '11:00-1:00', code: 'PIPY', faculty: 'NB', room: 'LAB-5 (Batch A)' },
+                    { time: '2:00-3:00', code: 'FCEL', faculty: 'JJ', room: 'CR-3' }
+                ],
+                'Friday': [
+                    { time: '9:00-10:00', code: 'AIL', faculty: 'PSP', room: 'CR-3' },
+                    { time: '10:00-11:00', code: 'DBMS', faculty: 'JK', room: 'CR-3' },
+                    { time: '12:00-2:00', code: 'UIUX', faculty: 'JDP', room: 'LAB-7 (Batch A)' },
+                    { time: '2:00-4:00', code: 'PIPY', faculty: 'NB', room: 'LAB-5 (Batch A)' }
+                ],
+                'Saturday': [
+                    { time: '9:00-10:00', code: 'UIUX', faculty: 'JDP', room: 'CR-3' },
+                    { time: '10:00-11:00', code: 'CSA', faculty: 'HP', room: 'CR-3' }
+                ]
+            },
+            '2-B CR-6': {
+                'Monday': [
+                    { time: '1:00-2:00', code: 'DBMS', faculty: 'BSP', room: 'CR-6' }
+                ],
+                'Tuesday': [
+                    { time: '8:00-10:00', code: 'PIPY', faculty: 'PSP', room: 'LAB-4 (Batch B)' },
+                    { time: '10:00-11:00', code: 'CSA', faculty: 'SC', room: 'CR-6' },
+                    { time: '11:00-12:00', code: 'FCEL', faculty: 'MR', room: 'CR-6' },
+                    { time: '12:00-2:00', code: 'DBMS', faculty: 'BSP', room: 'LAB-2 (Batch B)' },
+                    { time: '2:00-3:00', code: 'UIUX', faculty: 'BB', room: 'CR-6' },
+                    { time: '3:00-4:00', code: 'FCEL', faculty: 'MR', room: 'CR-6' }
+                ],
+                'Wednesday': [
+                    { time: '9:00-10:00', code: 'PIPY', faculty: 'PSP', room: 'CR-6' },
+                    { time: '10:00-11:00', code: 'AIL', faculty: 'JK', room: 'CR-6' },
+                    { time: '11:00-1:00', code: 'DBMS', faculty: 'BSP', room: 'LAB-2 (Batch B)' },
+                    { time: '1:00-3:00', code: 'UIUX', faculty: 'BB', room: 'LAB-7 (Batch B)' }
+                ],
+                'Thursday': [
+                    { time: '10:00-11:00', code: 'DBMS', faculty: 'BSP', room: 'CR-6' },
+                    { time: '11:00-1:00', code: 'PIPY', faculty: 'PSP', room: 'LAB-4 (Batch B)' },
+                    { time: '2:00-3:00', code: 'CSA', faculty: 'SC', room: 'CR-6' }
+                ],
+                'Friday': [
+                    { time: '9:00-10:00', code: 'CSA', faculty: 'SC', room: 'CR-6' },
+                    { time: '10:00-11:00', code: 'PIPY', faculty: 'PSP', room: 'CR-6' },
+                    { time: '11:00-12:00', code: 'AIL', faculty: 'JK', room: 'CR-6' },
+                    { time: '12:00-1:00', code: 'MENT', faculty: 'SM', room: 'CR-6' },
+                    { time: '2:00-4:00', code: 'UIUX', faculty: 'BB', room: 'LAB-7 (Batch B)' }
+                ],
+                'Saturday': [
+                    { time: '9:00-10:00', code: 'CSA', faculty: 'SC', room: 'CR-6' },
+                    { time: '10:00-11:00', code: 'UIUX', faculty: 'BB', room: 'CR-6' }
+                ]
+            },
+            '2-C CR-9': {
+                'Monday': [
+                    { time: '8:00-9:00', code: 'CSA', faculty: 'SC', room: 'CR-9' },
+                    { time: '1:00-2:00', code: 'PIPY', faculty: 'PSP', room: 'CR-9' }
+                ],
+                'Tuesday': [
+                    { time: '8:00-9:00', code: 'AIL', faculty: 'HP', room: 'CR-9' },
+                    { time: '9:00-10:00', code: 'FCEL', faculty: 'RA', room: 'CR-9' },
+                    { time: '10:00-11:00', code: 'CSL', faculty: 'SSC', room: 'CR-9' },
+                    { time: '11:00-12:00', code: 'CSA', faculty: 'SC', room: 'CR-9' },
+                    { time: '12:00-1:00', code: 'FCEL', faculty: 'RA', room: 'CR-9' },
+                    { time: '1:00-3:00', code: 'PIPY', faculty: 'PSP', room: 'LAB-4 (Batch C)' },
+                    { time: '3:00-4:00', code: 'CSL', faculty: 'SSC', room: 'CR-9' },
+                    { time: '3:00-4:00', code: 'CSA', faculty: 'SC', room: 'CR-9' }
+                ],
+                'Wednesday': [
+                    { time: '9:00-10:00', code: 'CSA', faculty: 'SC', room: 'CR-9' },
+                    { time: '10:00-11:00', code: 'UIUX', faculty: 'JDP', room: 'CR-9' },
+                    { time: '11:00-1:00', code: 'PIPY', faculty: 'PSP', room: 'LAB-4 (Batch C)' },
+                    { time: '1:00-2:00', code: 'MENT', faculty: 'PSP', room: 'CR-9' }
+                ],
+                'Thursday': [
+                    { time: '9:00-10:00', code: 'CSL', faculty: 'SSC', room: 'CR-9' },
+                    { time: '10:00-11:00', code: 'PIPY', faculty: 'PSP', room: 'CR-9' },
+                    { time: '11:00-1:00', code: 'UIUX', faculty: 'JDP', room: 'LAB-6 (Batch C)' }
+                ],
+                'Friday': [
+                    { time: '10:00-11:00', code: 'CSL', faculty: 'SSC', room: 'CR-9' },
+                    { time: '11:00-1:00', code: 'UIUX', faculty: 'JDP', room: 'LAB-6 (Batch C)' }
+                ],
+                'Saturday': [
+                    { time: '9:00-10:00', code: 'AIL', faculty: 'HP', room: 'CR-9' },
+                    { time: '10:00-11:00', code: 'UIUX', faculty: 'JDP', room: 'CR-9' }
+                ]
+            },
+            '2-D CR-10': {
+                'Monday': [
+                    { time: '8:00-9:00', code: 'CONSM', faculty: 'DBP', room: 'CR-10' },
+                    { time: '1:00-2:00', code: 'FCEL', faculty: 'RA', room: 'CR-10' }
+                ],
+                'Tuesday': [
+                    { time: '8:00-10:00', code: 'DBMS', faculty: 'BSP', room: 'LAB-3 (Batch D)' },
+                    { time: '10:00-11:00', code: 'CONSM', faculty: 'DBP', room: 'CR-10' },
+                    { time: '11:00-12:00', code: 'SE', faculty: 'PJ', room: 'CR-10' },
+                    { time: '12:00-1:00', code: 'FCEL', faculty: 'RA', room: 'CR-10' },
+                    { time: '1:00-3:00', code: 'C', faculty: 'PKP', room: 'LAB-5 (Batch D)' },
+                    { time: '3:00-4:00', code: 'CONSM', faculty: 'DBP', room: 'CR-10' }
+                ],
+                'Wednesday': [
+                    { time: '9:00-10:00', code: 'ES', faculty: 'PKP', room: 'CR-10' },
+                    { time: '10:00-11:00', code: 'DBMS', faculty: 'BSP', room: 'CR-10' },
+                    { time: '11:00-1:00', code: 'C', faculty: 'PKP', room: 'LAB-5 (Batch D)' }
+                ],
+                'Thursday': [
+                    { time: '9:00-10:00', code: 'SE', faculty: 'PJ', room: 'CR-10' },
+                    { time: '10:00-11:00', code: 'C', faculty: 'PKP', room: 'CR-10' },
+                    { time: '11:00-1:00', code: 'DBMS', faculty: 'BSP', room: 'LAB-3 (Batch D)' },
+                    { time: '2:00-3:00', code: 'CONSM', faculty: 'DBP', room: 'CR-10' }
+                ],
+                'Friday': [
+                    { time: '9:00-10:00', code: 'DBMS', faculty: 'BSP', room: 'CR-10' },
+                    { time: '10:00-11:00', code: 'C', faculty: 'PKP', room: 'CR-10' },
+                    { time: '12:00-1:00', code: 'SE', faculty: 'PJ', room: 'CR-10' },
+                    { time: '2:00-3:00', code: 'MENT', faculty: 'SSC', room: 'CR-10' }
+                ],
+                'Saturday': [
+                    { time: '9:00-10:00', code: 'ES', faculty: 'PKP', room: 'CR-10' },
+                    { time: '10:00-11:00', code: 'SE', faculty: 'PJ', room: 'CR-10' }
+                ]
+            },
+            '2-E CR-11': {
+                'Monday': [
+                    { time: '1:00-2:00', code: 'C', faculty: 'PKP', room: 'CR-11' }
+                ],
+                'Tuesday': [
+                    { time: '9:00-10:00', code: 'FCEL', faculty: 'RA', room: 'CR-11' },
+                    { time: '10:00-12:00', code: 'DBMS', faculty: 'PJ', room: 'LAB-7 (Batch E)' },
+                    { time: '12:00-1:00', code: 'CONSM', faculty: 'DBP', room: 'CR-11' },
+                    { time: '1:00-2:00', code: 'CONSM', faculty: 'DBP', room: 'CR-11' },
+                    { time: '2:00-3:00', code: 'DBMS', faculty: 'PJ', room: 'CR-11' },
+                    { time: '3:00-4:00', code: 'FCEL', faculty: 'RA', room: 'CR-11' },
+                    { time: '3:00-4:00', code: 'SE', faculty: 'PJ', room: 'CR-11' }
+                ],
+                'Wednesday': [
+                    { time: '9:00-10:00', code: 'ES', faculty: 'BSP', room: 'CR-11' },
+                    { time: '10:00-11:00', code: 'C', faculty: 'PKP', room: 'CR-11' },
+                    { time: '11:00-1:00', code: 'DBMS', faculty: 'PJ', room: 'LAB-7 (Batch E)' }
+                ],
+                'Thursday': [
+                    { time: '9:00-10:00', code: 'CONSM', faculty: 'DBP', room: 'CR-11' },
+                    { time: '10:00-11:00', code: 'DBMS', faculty: 'PJ', room: 'CR-11' },
+                    { time: '11:00-1:00', code: 'C', faculty: 'PKP', room: 'LAB-1 (Batch E)' },
+                    { time: '2:00-3:00', code: 'SE', faculty: 'PJ', room: 'CR-11' }
+                ],
+                'Friday': [
+                    { time: '9:00-10:00', code: 'SE', faculty: 'PJ', room: 'CR-11' },
+                    { time: '10:00-11:00', code: 'ES', faculty: 'BSP', room: 'CR-11' },
+                    { time: '12:00-2:00', code: 'C', faculty: 'PKP', room: 'LAB-1 (Batch E)' }
+                ],
+                'Saturday': [
+                    { time: '9:00-10:00', code: 'SE', faculty: 'PJ', room: 'CR-11' },
+                    { time: '10:00-11:00', code: 'CONSM', faculty: 'DBP', room: 'CR-11' },
+                    { time: '11:00-12:00', code: 'MENT', faculty: 'PJ', room: 'CR-11' }
+                ]
+            }
+        };
+
+        // Default Pre-Loaded Data
+        const DEFAULT_STATE = {
+            ownerPassword: 'rudra7046',
+            collegeName: 'Bholabhai Patel College of Computer Studies (BCA)',
+            academicTerm: 'BCA Semester-II (2026–2027)',
+            minAttendancePct: 75,
+            currentSession: { role: 'guest', userId: null }, // 'guest' | 'student' | 'teacher' | 'owner'
+            classes: [
+                { id: 'c1', name: '2-A CR-3', teacherId: 't_hp' },
+                { id: 'c2', name: '2-B CR-6', teacherId: 't_sc' },
+                { id: 'c3', name: '2-C CR-9', teacherId: 't_psp' },
+                { id: 'c4', name: '2-D CR-10', teacherId: 't_bsp' },
+                { id: 'c5', name: '2-E CR-11', teacherId: 't_hp' }
+            ],
+            users: [
+                // Pre-loaded Teachers
+                { id: 't_hp', loginId: 'HP', name: 'Prof. Hardik Patel', password: 'teach123', role: 'teacher', className: '2-A CR-3', status: 'Approved', attended: 0, total: 0, todayStatus: 'Present' },
+                { id: 't_sc', loginId: 'SC', name: 'Prof. S. C.', password: 'teach123', role: 'teacher', className: '2-B CR-6', status: 'Approved', attended: 0, total: 0, todayStatus: 'Present' },
+                { id: 't_psp', loginId: 'PSP', name: 'Prof. P. S. P.', password: 'teach123', role: 'teacher', className: '2-C CR-9', status: 'Approved', attended: 0, total: 0, todayStatus: 'Present' },
+                { id: 't_bsp', loginId: 'BSP', name: 'Prof. B. S. P.', password: 'teach123', role: 'teacher', className: '2-D CR-10', status: 'Approved', attended: 0, total: 0, todayStatus: 'Present' },
+
+                // Approved Indian Students across 2-A to 2-E
+                { id: 's1', loginId: '2A-01', name: 'Aarav Patel', password: 'stu123', role: 'student', className: '2-A CR-3', status: 'Approved', attended: 36, total: 40, todayStatus: 'Present' },
+                { id: 's2', loginId: '2A-02', name: 'Diya Shah', password: 'stu123', role: 'student', className: '2-A CR-3', status: 'Approved', attended: 38, total: 40, todayStatus: 'Present' },
+                { id: 's3', loginId: '2A-03', name: 'Rohan Desai', password: 'stu123', role: 'student', className: '2-A CR-3', status: 'Approved', attended: 27, total: 40, todayStatus: 'Absent' },
+                { id: 's4', loginId: '2B-01', name: 'Harshil Prajapati', password: 'stu123', role: 'student', className: '2-B CR-6', status: 'Approved', attended: 35, total: 40, todayStatus: 'Present' },
+                { id: 's5', loginId: '2B-02', name: 'Nidhi Joshi', password: 'stu123', role: 'student', className: '2-B CR-6', status: 'Approved', attended: 26, total: 40, todayStatus: 'Late' },
+                { id: 's6', loginId: '2C-01', name: 'Dhruv Pandya', password: 'stu123', role: 'student', className: '2-C CR-9', status: 'Approved', attended: 34, total: 40, todayStatus: 'Present' },
+                { id: 's7', loginId: '2D-01', name: 'Yashvi Gohil', password: 'stu123', role: 'student', className: '2-D CR-10', status: 'Approved', attended: 37, total: 40, todayStatus: 'Present' },
+                { id: 's8', loginId: '2E-01', name: 'Hetvi Parmar', password: 'stu123', role: 'student', className: '2-E CR-11', status: 'Approved', attended: 39, total: 40, todayStatus: 'Present' },
+
+                // Pending Teacher Approval Students (Ready to test Approve/Reject)
+                { id: 's9', loginId: '2A-04', name: 'Kavya Mehta', password: 'stu123', role: 'student', className: '2-A CR-3', status: 'Pending', attended: 0, total: 0, todayStatus: 'Present' },
+                { id: 's10', loginId: '2B-03', name: 'Meet Trivedi', password: 'stu123', role: 'student', className: '2-B CR-6', status: 'Pending', attended: 0, total: 0, todayStatus: 'Present' },
+                { id: 's11', loginId: '2C-02', name: 'Ananya Bhatt', password: 'stu123', role: 'student', className: '2-C CR-9', status: 'Pending', attended: 0, total: 0, todayStatus: 'Present' }
+            ],
+            timetable: JSON.parse(JSON.stringify(INITIAL_TIMETABLE))
+        };
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                return JSON.parse(raw);
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Storage warning:', e);
+            }
+        }
+
+        function getActiveUser() {
+            if (!state.currentSession || !state.currentSession.userId) return null;
+            return state.users.find(u => u.id === state.currentSession.userId) || null;
+        }
+
+        // =====================================================================
+        // ROLE-BASED UI & NAVIGATION VISIBILITY
+        // =====================================================================
+        function syncRoleUI() {
+            const role = state.currentSession.role;
+            const user = getActiveUser();
+
+            const navAtt = document.getElementById('nav-attendance');
+            const navApp = document.getElementById('nav-approvals');
+            const navRec = document.getElementById('nav-records');
+            const navRecLabel = document.getElementById('nav-records-label');
+            const navOwner = document.getElementById('nav-owner');
+
+            const sideAvatar = document.getElementById('sidebar-avatar');
+            const sideName = document.getElementById('sidebar-user-name');
+            const sideRole = document.getElementById('sidebar-user-role');
+            const sideActions = document.getElementById('sidebar-account-actions');
+
+            const topRoleDot = document.getElementById('topbar-role-dot');
+            const topRoleText = document.getElementById('topbar-role-text');
+            const topAuthBtns = document.getElementById('topbar-auth-buttons');
+            const heroActions = document.getElementById('home-hero-actions');
+
+            // Reset visibility
+            navAtt.classList.add('hidden');
+            navApp.classList.add('hidden');
+            navRec.classList.add('hidden');
+            navOwner.classList.add('hidden');
+            document.getElementById('tt-owner-add-btn').classList.add('hidden');
+            document.getElementById('home-student-pending-banner').classList.add('hidden');
+
+            // Pending approvals badge
+            const pendingCount = state.users.filter(u => u.role === 'student' && u.status === 'Pending').length;
+            const badgeEl = document.getElementById('nav-pending-badge');
+            badgeEl.textContent = pendingCount;
+            badgeEl.classList.toggle('hidden', pendingCount === 0);
+
+            if (role === 'owner') {
+                navAtt.classList.remove('hidden');
+                navApp.classList.remove('hidden');
+                navRec.classList.remove('hidden');
+                navRecLabel.textContent = 'Student Records & CSV';
+                navOwner.classList.remove('hidden');
+                document.getElementById('tt-owner-add-btn').classList.remove('hidden');
+
+                sideAvatar.textContent = 'OW';
+                sideAvatar.className = 'w-9 h-9 rounded-full btn-royal flex items-center justify-center text-white font-bold text-xs shrink-0';
+                sideName.textContent = 'Master Owner';
+                sideRole.textContent = 'Super Admin (Full Control)';
+                sideActions.innerHTML = `<button onclick="logoutSession()" class="w-full py-2 px-3 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Sign Out</button>`;
+
+                topRoleDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+                topRoleText.textContent = 'Super Admin / Owner • Full Website Control';
+                topAuthBtns.innerHTML = `<button onclick="logoutSession()" class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out</button>`;
+
+                heroActions.innerHTML = `
+                    <button onclick="switchPage('owner')" class="btn-royal px-5 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-blue-btn">
+                        <i class="ph-bold ph-crown text-base"></i><span>Open Owner Control</span>
+                    </button>
+                    <button onclick="switchPage('attendance')" class="px-5 py-3 rounded-xl bg-ice-100 hover:bg-ice-200 text-royal-800 border border-ice-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-check-square-offset text-base text-royal-600"></i><span>Mark Attendance</span>
+                    </button>
+                `;
+            } else if (role === 'teacher' && user) {
+                navAtt.classList.remove('hidden');
+                navApp.classList.remove('hidden');
+                navRec.classList.remove('hidden');
+                navRecLabel.textContent = 'Student Records & CSV';
+
+                sideAvatar.textContent = user.loginId.slice(0, 2).toUpperCase();
+                sideAvatar.className = 'w-9 h-9 rounded-full btn-royal flex items-center justify-center text-white font-bold text-xs shrink-0';
+                sideName.textContent = user.name;
+                sideRole.textContent = 'Teacher (Class & Attendance)';
+                sideActions.innerHTML = `
+                    <button onclick="openChangePasswordModal()" class="flex-1 py-2 px-2 rounded-lg bg-ice-100 text-royal-700 border border-ice-300 text-[11px] font-bold">Password</button>
+                    <button onclick="logoutSession()" class="flex-1 py-2 px-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">Logout</button>
+                `;
+
+                topRoleDot.className = 'w-2.5 h-2.5 rounded-full bg-royal-600';
+                topRoleText.textContent = `Teacher: ${user.name} (${user.loginId})`;
+                topAuthBtns.innerHTML = `
+                    <button onclick="openChangePasswordModal()" class="px-3.5 py-2 rounded-xl bg-ice-100 border border-ice-300 text-royal-700 text-xs font-bold">Change Password</button>
+                    <button onclick="logoutSession()" class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Logout</button>
+                `;
+
+                heroActions.innerHTML = `
+                    <button onclick="switchPage('attendance')" class="btn-royal px-5 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-blue-btn">
+                        <i class="ph-bold ph-check-square-offset text-base"></i><span>Mark Class Attendance</span>
+                    </button>
+                    <button onclick="switchPage('approvals')" class="px-5 py-3 rounded-xl bg-ice-100 hover:bg-ice-200 text-royal-800 border border-ice-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-user-check text-base text-royal-600"></i><span>Approvals (${pendingCount})</span>
+                    </button>
+                `;
+            } else if (role === 'student' && user) {
+                navRec.classList.remove('hidden');
+                navRecLabel.textContent = 'My Attendance';
+
+                sideAvatar.textContent = user.name.slice(0, 2).toUpperCase();
+                sideAvatar.className = 'w-9 h-9 rounded-full bg-ice-200 border border-royal-500 flex items-center justify-center text-royal-800 font-bold text-xs shrink-0';
+                sideName.textContent = user.name;
+                sideRole.textContent = `${user.loginId} • ${user.status}`;
+                sideActions.innerHTML = `
+                    <button onclick="openChangePasswordModal()" class="flex-1 py-2 px-2 rounded-lg bg-ice-100 text-royal-700 border border-ice-300 text-[11px] font-bold">Password</button>
+                    <button onclick="logoutSession()" class="flex-1 py-2 px-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">Logout</button>
+                `;
+
+                topRoleDot.className = user.status === 'Approved' ? 'w-2.5 h-2.5 rounded-full bg-emerald-600' : 'w-2.5 h-2.5 rounded-full bg-sky-500';
+                topRoleText.textContent = `Student: ${user.name} (${user.className} • ${user.status})`;
+                topAuthBtns.innerHTML = `
+                    <button onclick="switchPage('records')" class="btn-royal px-3.5 py-2 rounded-xl text-xs font-bold">My Attendance</button>
+                    <button onclick="logoutSession()" class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Logout</button>
+                `;
+
+                if (user.status === 'Pending') {
+                    const banner = document.getElementById('home-student-pending-banner');
+                    banner.classList.remove('hidden');
+                    document.getElementById('pending-banner-heading').textContent =
+                        `Your request to join ${user.className} is awaiting Teacher Approval`;
+                }
+
+                heroActions.innerHTML = `
+                    <button onclick="switchPage('records')" class="btn-royal px-5 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-blue-btn">
+                        <i class="ph-bold ph-chart-pie-slice text-base"></i><span>View My Attendance</span>
+                    </button>
+                    <button onclick="switchPage('timetable')" class="px-5 py-3 rounded-xl bg-ice-100 hover:bg-ice-200 text-royal-800 border border-ice-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-calendar-dots text-base text-royal-600"></i><span>My Class Timetable</span>
+                    </button>
+                `;
+            } else {
+                // Guest Visitor
+                sideAvatar.textContent = 'GU';
+                sideAvatar.className = 'w-9 h-9 rounded-full bg-ice-200 border border-ice-300 flex items-center justify-center text-royal-700 font-bold text-xs shrink-0';
+                sideName.textContent = 'Guest Visitor';
+                sideRole.textContent = 'Public Timetable View';
+                sideActions.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="w-full py-2 px-3 rounded-lg btn-royal text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-sign-in"></i><span>Account / Login</span>
+                    </button>
+                `;
+
+                topRoleDot.className = 'w-2 h-2 rounded-full bg-royal-500';
+                topRoleText.textContent = 'Guest Visitor • Sign in to access Portal';
+                topAuthBtns.innerHTML = `
+                    <button onclick="openAuthModal('signup')" class="px-3.5 py-2 rounded-xl bg-ice-100 hover:bg-ice-200 border border-ice-300 text-royal-800 text-xs font-bold">Student Sign Up</button>
+                    <button onclick="openAuthModal('login')" class="btn-royal px-4 py-2 rounded-xl text-xs font-bold shadow-blue-btn">Login</button>
+                `;
+
+                heroActions.innerHTML = `
+                    <button onclick="openAuthModal('signup')" class="btn-royal px-5 py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-blue-btn">
+                        <i class="ph-bold ph-user-plus text-base"></i><span>New Student Sign Up</span>
+                    </button>
+                    <button onclick="switchPage('timetable')" class="px-5 py-3 rounded-xl bg-ice-100 hover:bg-ice-200 text-royal-800 border border-ice-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-calendar-dots text-base text-royal-600"></i><span>View BCA Timetable</span>
+                    </button>
+                `;
+            }
+        }
+
+        // =====================================================================
+        // PAGE SWITCHING
+        // =====================================================================
+        const PAGE_HEADINGS = {
+            home: 'Home / Overview',
+            timetable: 'College Timetable',
+            attendance: 'Mark Attendance',
+            approvals: 'Classes & Approvals',
+            records: 'Student Records & CSV',
+            owner: 'Owner Control'
+        };
+
+        function switchPage(pageId) {
+            const role = state.currentSession.role;
+
+            // Strict Role Guards
+            if (pageId === 'owner' && role !== 'owner') {
+                showToast('Access Denied: Owner Control is strictly for the Master Owner.', 'rose');
+                return;
+            }
+            if ((pageId === 'attendance' || pageId === 'approvals') && role !== 'teacher' && role !== 'owner') {
+                showToast('Please sign in as a Teacher or Owner to access this section.', 'rose');
+                openAuthModal('teacher');
+                return;
+            }
+            if (pageId === 'records' && role === 'guest') {
+                showToast('Please sign in to view attendance records.', 'royal');
+                openAuthModal('student');
+                return;
+            }
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${pageId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageId);
+            });
+
+            const titleText = (pageId === 'records' && role === 'student')
+                ? 'My Attendance Dashboard'
+                : (PAGE_HEADINGS[pageId] || 'Home / Overview');
+
+            document.getElementById('topbar-breadcrumb').textContent = titleText;
+            document.getElementById('topbar-title').textContent = titleText;
+
+            if (window.innerWidth < 1024 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+
+            refreshPortal();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('mobile-backdrop').classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // AUTH MODAL (STUDENT LOGIN, STUDENT SIGN UP, TEACHER LOGIN, OWNER)
+        // =====================================================================
+        function openAuthModal(defaultTab = 'student') {
+            populateClassDropdowns();
+            switchAuthTab(defaultTab === 'login' ? 'student' : defaultTab);
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAuthTab(tabName) {
+            const tabs = ['student', 'signup', 'teacher', 'owner'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-auth-${t}`);
+                const active = t === tabName;
+                btn.className = active
+                    ? 'py-2 px-2 rounded-lg bg-white text-royal-700 shadow-xs font-bold'
+                    : 'py-2 px-2 rounded-lg text-ink-600 hover:text-royal-700 font-semibold';
+            });
+
+            document.getElementById('form-student-login').classList.toggle('hidden', tabName !== 'student');
+            document.getElementById('form-student-signup').classList.toggle('hidden', tabName !== 'signup');
+            document.getElementById('form-teacher-login').classList.toggle('hidden', tabName !== 'teacher');
+            document.getElementById('form-owner-login').classList.toggle('hidden', tabName !== 'owner');
+        }
+
+        function toggleInputEye(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'ph ph-eye-slash text-lg';
+            } else {
+                input.type = 'password';
+                icon.className = 'ph ph-eye text-lg';
+            }
+        }
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const roll = document.getElementById('stu-login-id').value.trim().toUpperCase();
+            const pass = document.getElementById('stu-login-pass').value;
+
+            const user = state.users.find(u => u.role === 'student' && u.loginId.toUpperCase() === roll && u.password === pass);
+            if (!user) {
+                showToast('Invalid Student Roll Number or Password.', 'rose');
+                return;
+            }
+
+            state.currentSession = { role: 'student', userId: user.id };
+            saveState();
+            closeAuthModal();
+            refreshPortal();
+            switchPage(user.status === 'Approved' ? 'records' : 'home');
+            showToast(`Welcome, ${user.name}!`, 'emerald');
+        }
+
+        function handleStudentSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('sig-name').value.trim();
+            const roll = document.getElementById('sig-roll').value.trim().toUpperCase();
+            const password = document.getElementById('sig-pass').value;
+            const className = document.getElementById('sig-class').value;
+
+            if (state.users.some(u => u.loginId.toUpperCase() === roll)) {
+                showToast('This Roll Number / Login ID is already registered.', 'rose');
+                return;
+            }
+
+            const newStudent = {
+                id: 'stu_' + Date.now(),
+                loginId: roll,
+                name,
+                password,
+                role: 'student',
+                className,
+                status: 'Pending', // Requires Teacher or Owner approval to join class
+                attended: 0,
+                total: 0,
+                todayStatus: 'Present'
+            };
+
+            state.users.push(newStudent);
+            state.currentSession = { role: 'student', userId: newStudent.id };
+            saveState();
+            closeAuthModal();
+            refreshPortal();
+            switchPage('home');
+            showToast(`Account created! Request sent to ${className} Teacher for approval.`, 'royal');
+        }
+
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const loginId = document.getElementById('teach-login-id').value.trim().toUpperCase();
+            const pass = document.getElementById('teach-login-pass').value;
+
+            const teacher = state.users.find(u => u.role === 'teacher' && u.loginId.toUpperCase() === loginId && u.password === pass);
+            if (!teacher) {
+                showToast('Invalid Teacher ID or Password (or account is not promoted to Teacher yet).', 'rose');
+                return;
+            }
+
+            state.currentSession = { role: 'teacher', userId: teacher.id };
+            saveState();
+            closeAuthModal();
+            refreshPortal();
+            switchPage('attendance');
+            showToast(`Welcome, ${teacher.name}!`, 'emerald');
+        }
+
+        function handleOwnerLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('owner-login-pass').value.trim();
+
+            if (pass === state.ownerPassword) {
+                state.currentSession = { role: 'owner', userId: 'master_owner' };
+                document.getElementById('owner-login-pass').value = '';
+                saveState();
+                closeAuthModal();
+                refreshPortal();
+                switchPage('owner');
+                showToast('Master Owner Control Unlocked.', 'emerald');
+            } else {
+                showToast('Incorrect Master Owner Password.', 'rose');
+            }
+        }
+
+        function logoutSession() {
+            state.currentSession = { role: 'guest', userId: null };
+            saveState();
+            switchPage('home');
+            showToast('Signed out to Guest View.', 'royal');
+        }
+
+        // =====================================================================
+        // SELF PASSWORD & STUDENT CLASS CHANGE MODALS
+        // =====================================================================
+        function openChangePasswordModal() {
+            const modal = document.getElementById('change-pass-modal');
+            document.getElementById('self-new-pass').value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeChangePasswordModal() {
+            const modal = document.getElementById('change-pass-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSelfPasswordChange(e) {
+            e.preventDefault();
+            const user = getActiveUser();
+            if (!user) return;
+            user.password = document.getElementById('self-new-pass').value;
+            saveState();
+            closeChangePasswordModal();
+            showToast('Your password has been updated successfully.', 'emerald');
+        }
+
+        function openChangeClassModal() {
+            populateClassDropdowns();
+            const user = getActiveUser();
+            if (user) document.getElementById('stu-new-class-select').value = user.className;
+            const modal = document.getElementById('change-class-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeChangeClassModal() {
+            const modal = document.getElementById('change-class-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleStudentChangeClass(e) {
+            e.preventDefault();
+            const user = getActiveUser();
+            if (!user || user.role !== 'student') return;
+            const newClass = document.getElementById('stu-new-class-select').value;
+            user.className = newClass;
+            user.status = 'Pending';
+            saveState();
+            closeChangeClassModal();
+            refreshPortal();
+            switchPage('home');
+            showToast(`Request sent to join ${newClass}. Awaiting Teacher Approval.`, 'royal');
+        }
+
+        // =====================================================================
+        // POPULATE DYNAMIC CLASS DROPDOWNS
+        // =====================================================================
+        function populateClassDropdowns() {
+            const classOptions = state.classes.map(c => {
+                const teacher = state.users.find(u => u.id === c.teacherId);
+                const tLabel = teacher ? ` (Teacher: ${teacher.name})` : '';
+                return `<option value="${c.name}">${c.name}${tLabel}</option>`;
+            }).join('');
+
+            const simpleClassOptions = state.classes.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+            const sigClass = document.getElementById('sig-class');
+            if (sigClass) sigClass.innerHTML = classOptions;
+
+            const stuChangeClass = document.getElementById('stu-new-class-select');
+            if (stuChangeClass) stuChangeClass.innerHTML = classOptions;
+
+            const ttFilter = document.getElementById('tt-class-filter');
+            if (ttFilter) {
+                const prev = ttFilter.value;
+                ttFilter.innerHTML = simpleClassOptions;
+                if (state.classes.some(c => c.name === prev)) ttFilter.value = prev;
+            }
+
+            const attClass = document.getElementById('att-class-select');
+            if (attClass) {
+                const prev = attClass.value;
+                attClass.innerHTML = simpleClassOptions;
+                if (state.classes.some(c => c.name === prev)) attClass.value = prev;
+            }
+
+            const recFilter = document.getElementById('rec-class-filter');
+            if (recFilter) {
+                const prev = recFilter.value;
+                recFilter.innerHTML = `<option value="ALL">All Classes / Divisions</option>` + simpleClassOptions;
+                if (prev) recFilter.value = prev;
+            }
+
+            const lecDiv = document.getElementById('lec-div');
+            if (lecDiv) lecDiv.innerHTML = simpleClassOptions;
+        }
+
+        // =====================================================================
+        // PAGE 1: HOME / OVERVIEW RENDERER
+        // =====================================================================
+        function renderHomePage() {
+            document.getElementById('home-college-heading').textContent = state.collegeName;
+            document.getElementById('home-sem-subtitle').textContent = state.academicTerm;
+            document.getElementById('sidebar-term-text').textContent = state.academicTerm;
+
+            const approvedStudents = state.users.filter(u => u.role === 'student' && u.status === 'Approved');
+            const pendingStudents = state.users.filter(u => u.role === 'student' && u.status === 'Pending');
+            const presentCount = approvedStudents.filter(s => s.todayStatus === 'Present' || s.todayStatus === 'Late').length;
+            const todayPct = approvedStudents.length ? Math.round((presentCount / approvedStudents.length) * 100) : 0;
+
+            document.getElementById('stat-approved-students').textContent = approvedStudents.length;
+            document.getElementById('stat-today-pct').textContent = `${todayPct}%`;
+            document.getElementById('stat-today-sub').textContent = `${presentCount} Present / ${approvedStudents.length} Approved`;
+            document.getElementById('stat-pending-count').textContent = pendingStudents.length;
+            document.getElementById('stat-active-classes').textContent = state.classes.length;
+
+            renderHomeLectures();
+
+            // Subject Full Form Reference Guide
+            const guideEl = document.getElementById('home-subjects-guide');
+            guideEl.innerHTML = Object.entries(SUBJECT_FULL_FORMS).map(([code, full]) => `
+                <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 flex items-center gap-2.5">
+                    <span class="px-2 py-1 rounded-lg btn-royal text-[11px] font-bold shrink-0">${code}</span>
+                    <span class="text-xs font-semibold text-ink-900 leading-snug">${full}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderHomeLectures() {
+            const day = document.getElementById('home-day-picker').value;
+            const box = document.getElementById('home-lectures-list');
+            const items = [];
+
+            state.classes.forEach(cls => {
+                const slots = (state.timetable[cls.name] && state.timetable[cls.name][day]) || [];
+                slots.forEach(slot => items.push({ className: cls.name, ...slot }));
+            });
+
+            if (items.length === 0) {
+                box.innerHTML = `<p class="text-xs text-ink-500 text-center py-6">No lectures scheduled for ${day}.</p>`;
+                return;
+            }
+
+            box.innerHTML = items.map(item => `
+                <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                        <span class="font-bold text-royal-700">${item.className}</span>
+                        <span class="mx-1.5 text-ink-400">•</span>
+                        <span class="font-bold text-ink-900">${item.code} — ${SUBJECT_FULL_FORMS[item.code] || item.code}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-ink-600">
+                        <span class="px-2 py-0.5 rounded bg-white border border-ice-300 font-semibold">${item.time}</span>
+                        <span>Faculty: <strong>${item.faculty}</strong></span>
+                        <span class="text-royal-600 font-bold">${item.room}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // PAGE 2: COLLEGE TIMETABLE RENDERER
+        // =====================================================================
+        function renderTimetablePage() {
+            const className = document.getElementById('tt-class-filter').value || (state.classes[0] && state.classes[0].name);
+            const dayFilter = document.getElementById('tt-day-filter').value;
+            const grid = document.getElementById('tt-cards-grid');
+
+            const allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const days = dayFilter === 'FULL' ? allDays : [dayFilter];
+
+            grid.innerHTML = days.map(day => {
+                const slots = (state.timetable[className] && state.timetable[className][day]) || [];
+                return `
+                    <div class="blue-card rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-ice-200 pb-3 mb-3.5">
+                            <h4 class="font-display text-lg font-bold text-ink-900">${day}</h4>
+                            <span class="px-2.5 py-0.5 rounded-full bg-ice-100 border border-ice-300 text-xs font-bold text-royal-700">${className}</span>
+                        </div>
+                        <div class="space-y-2.5 flex-1">
+                            ${slots.length === 0
+                                ? `<p class="text-xs text-ink-500 text-center py-5">No lectures scheduled.</p>`
+                                : slots.map((s, idx) => {
+                                    const delBtn = state.currentSession.role === 'owner'
+                                        ? `<button onclick="deleteLectureSlot('${className}', '${day}', ${idx})" class="text-rose-600 hover:text-rose-700 p-1" title="Delete Lecture"><i class="ph ph-trash"></i></button>`
+                                        : '';
+                                    return `
+                                        <div class="p-3 rounded-xl bg-ice-100 border border-ice-300">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-[11px] font-bold text-royal-700 bg-white px-2 py-0.5 rounded border border-ice-300">${s.time}</span>
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-[11px] font-semibold text-ink-600">${s.room}</span>
+                                                    ${delBtn}
+                                                </div>
+                                            </div>
+                                            <p class="text-sm font-bold text-ink-900 mt-1.5">${s.code} — ${SUBJECT_FULL_FORMS[s.code] || s.code}</p>
+                                            <p class="text-xs text-ink-500 mt-0.5">Faculty: <strong class="text-ink-800">${s.faculty}</strong></p>
+                                        </div>
+                                    `;
+                                }).join('')
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Subject Directory
+            document.getElementById('tt-subject-directory').innerHTML = Object.entries(SUBJECT_FULL_FORMS).map(([code, full]) => `
+                <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded-lg btn-royal text-xs font-bold shrink-0">${code}</span>
+                    <span class="text-xs font-semibold text-ink-900">${full}</span>
+                </div>
+            `).join('');
+        }
+
+        function openAddLectureModal() {
+            if (state.currentSession.role !== 'owner') return;
+            populateClassDropdowns();
+            document.getElementById('lec-div').value = document.getElementById('tt-class-filter').value;
+            const modal = document.getElementById('add-lecture-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddLectureModal() {
+            const modal = document.getElementById('add-lecture-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddLectureSlot(e) {
+            e.preventDefault();
+            if (state.currentSession.role !== 'owner') return;
+            const div = document.getElementById('lec-div').value;
+            const day = document.getElementById('lec-day').value;
+            const time = document.getElementById('lec-time').value.trim();
+            const code = document.getElementById('lec-code').value;
+            const faculty = document.getElementById('lec-faculty').value.trim().toUpperCase();
+            const room = document.getElementById('lec-room').value.trim();
+
+            if (!state.timetable[div]) state.timetable[div] = {};
+            if (!state.timetable[div][day]) state.timetable[div][day] = [];
+            state.timetable[div][day].push({ time, code, faculty, room });
+
+            saveState();
+            closeAddLectureModal();
+            refreshPortal();
+            showToast(`Added ${code} lecture to ${div} (${day}).`, 'emerald');
+        }
+
+        function deleteLectureSlot(div, day, idx) {
+            if (state.currentSession.role !== 'owner') return;
+            state.timetable[div][day].splice(idx, 1);
+            saveState();
+            refreshPortal();
+            showToast('Lecture slot removed.', 'royal');
+        }
+
+        // =====================================================================
+        // PAGE 3: MARK ATTENDANCE (TEACHER & OWNER)
+        // =====================================================================
+        function onAttendanceClassChange() {
+            const subSel = document.getElementById('att-subject-select');
+            subSel.innerHTML = Object.entries(SUBJECT_FULL_FORMS)
+                .map(([code, full]) => `<option value="${code}">${code} — ${full}</option>`)
+                .join('');
+            renderAttendanceRegister();
+        }
+
+        function renderAttendanceRegister() {
+            const className = document.getElementById('att-class-select').value;
+            const subCode = document.getElementById('att-subject-select').value || 'PIPY';
+            const query = document.getElementById('att-search-input').value.toLowerCase().trim();
+
+            document.getElementById('att-subject-full-label').textContent =
+                `${subCode} — ${SUBJECT_FULL_FORMS[subCode] || subCode}`;
+
+            // Only Approved students in this class appear on the roll sheet
+            const students = state.users.filter(u =>
+                u.role === 'student' &&
+                u.status === 'Approved' &&
+                u.className === className &&
+                (u.name.toLowerCase().includes(query) || u.loginId.toLowerCase().includes(query))
+            );
+
+            document.getElementById('att-stat-total').textContent = students.length;
+            document.getElementById('att-stat-present').textContent = students.filter(s => s.todayStatus === 'Present').length;
+            document.getElementById('att-stat-absent').textContent = students.filter(s => s.todayStatus === 'Absent').length;
+            document.getElementById('att-stat-late').textContent = students.filter(s => s.todayStatus === 'Late').length;
+            document.getElementById('att-stat-leave').textContent = students.filter(s => s.todayStatus === 'Leave').length;
+
+            const tbody = document.getElementById('att-register-body');
+            if (students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-ink-500">No approved students in ${className} yet. Approve pending student requests in "Classes & Approvals".</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = students.map(stu => {
+                const pct = stu.total > 0 ? Math.round((stu.attended / stu.total) * 100) : 100;
+                const isShort = stu.total > 0 && pct < state.minAttendancePct;
+
+                return `
+                    <tr class="hover:bg-ice-100/60 transition-colors">
+                        <td class="py-3.5 px-5 font-mono text-xs font-bold text-royal-700">${stu.loginId}</td>
+                        <td class="py-3.5 px-5 font-semibold text-ink-900">${stu.name}</td>
+                        <td class="py-3.5 px-5">
+                            <div class="flex flex-wrap items-center justify-center gap-1.5">
+                                ${['Present', 'Absent', 'Late', 'Leave'].map(st => renderAttPill(stu.id, st, stu.todayStatus)).join('')}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 font-bold text-xs ${isShort ? 'text-rose-600' : 'text-emerald-700'}">
+                            ${stu.total > 0 ? `${pct}% (${stu.attended}/${stu.total})` : 'New (0/0)'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderAttPill(studentId, label, current) {
+            const active = label === current;
+            const activeMap = {
+                'Present': 'bg-emerald-600 text-white border-emerald-600 font-bold',
+                'Absent': 'bg-rose-600 text-white border-rose-600 font-bold',
+                'Late': 'bg-sky-600 text-white border-sky-600 font-bold',
+                'Leave': 'bg-indigo-600 text-white border-indigo-600 font-bold'
+            };
+            const cls = active ? activeMap[label] : 'bg-white text-ink-700 border-ice-300 hover:border-royal-500';
+            return `
+                <button type="button" onclick="setStudentTodayStatus('${studentId}', '${label}')"
+                    class="px-3 py-1.5 rounded-lg text-xs border transition-all ${cls}">
+                    ${label}
+                </button>
+            `;
+        }
+
+        function setStudentTodayStatus(studentId, status) {
+            const stu = state.users.find(u => u.id === studentId);
+            if (stu) {
+                stu.todayStatus = status;
+                saveState();
+                renderAttendanceRegister();
+                renderHomePage();
+            }
+        }
+
+        function markAllPresent() {
+            const className = document.getElementById('att-class-select').value;
+            state.users.forEach(u => {
+                if (u.role === 'student' && u.status === 'Approved' && u.className === className) {
+                    u.todayStatus = 'Present';
+                }
+            });
+            saveState();
+            renderAttendanceRegister();
+            renderHomePage();
+            showToast(`All approved students in ${className} marked Present.`, 'emerald');
+        }
+
+        function saveAttendanceRegister() {
+            const className = document.getElementById('att-class-select').value;
+            const subCode = document.getElementById('att-subject-select').value;
+            const dateStr = document.getElementById('att-date').value;
+
+            let count = 0;
+            state.users.forEach(u => {
+                if (u.role === 'student' && u.status === 'Approved' && u.className === className) {
+                    u.total += 1;
+                    if (u.todayStatus === 'Present' || u.todayStatus === 'Late' || u.todayStatus === 'Leave') {
+                        u.attended += 1;
+                    }
+                    count++;
+                }
+            });
+
+            saveState();
+            refreshPortal();
+            showToast(`Saved ${subCode} attendance for ${count} students in ${className} (${dateStr}).`, 'emerald');
+        }
+
+        // =====================================================================
+        // PAGE 4: CLASSES & APPROVALS (TEACHER & OWNER)
+        // =====================================================================
+        function renderApprovalsPage() {
+            const activeUser = getActiveUser();
+            const role = state.currentSession.role;
+
+            // Populate Teacher selector for new class creation
+            const teachSelect = document.getElementById('new-class-teacher');
+            const teachers = state.users.filter(u => u.role === 'teacher');
+            if (role === 'teacher' && activeUser) {
+                teachSelect.innerHTML = `<option value="${activeUser.id}">${activeUser.name} (${activeUser.loginId})</option>`;
+            } else {
+                teachSelect.innerHTML = teachers.map(t => `<option value="${t.id}">${t.name} (${t.loginId})</option>`).join('');
+            }
+
+            // Active Classes List
+            document.getElementById('approvals-classes-list').innerHTML = state.classes.map(c => {
+                const t = state.users.find(u => u.id === c.teacherId);
+                const approvedInClass = state.users.filter(u => u.role === 'student' && u.status === 'Approved' && u.className === c.name).length;
+                return `
+                    <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <p class="font-bold text-ink-900">${c.name}</p>
+                            <p class="text-ink-500 mt-0.5">Class Teacher: <strong class="text-royal-700">${t ? t.name : 'Assigned'}</strong></p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-ice-300 font-bold text-royal-700">
+                            ${approvedInClass} Students
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            // Pending Join Requests
+            const pending = state.users.filter(u => u.role === 'student' && u.status === 'Pending');
+            document.getElementById('pending-queue-pill').textContent = `${pending.length} Pending`;
+
+            const reqBox = document.getElementById('pending-requests-list');
+            if (pending.length === 0) {
+                reqBox.innerHTML = `
+                    <div class="p-8 rounded-xl bg-ice-100/70 border border-ice-300 text-center">
+                        <i class="ph-fill ph-check-circle text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-bold text-ink-900">All Caught Up!</p>
+                        <p class="text-xs text-ink-500 mt-0.5">No pending student join requests right now.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            reqBox.innerHTML = pending.map(stu => `
+                <div class="p-4 rounded-xl bg-ice-100 border border-ice-300 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-white border border-ice-300 font-mono text-xs font-bold text-royal-700">${stu.loginId}</span>
+                            <h5 class="text-sm font-bold text-ink-900">${stu.name}</h5>
+                        </div>
+                        <p class="text-xs text-ink-600 mt-1">
+                            Requested Class: <strong class="text-royal-700">${stu.className}</strong>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="approveStudentRequest('${stu.id}')" class="btn-royal px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+                            <i class="ph-bold ph-check"></i><span>Approve & Add</span>
+                        </button>
+                        <button onclick="rejectStudentRequest('${stu.id}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                            Reject
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleCreateClass(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-class-name').value.trim();
+            const teacherId = document.getElementById('new-class-teacher').value;
+
+            if (state.classes.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                showToast('A class with this name already exists.', 'rose');
+                return;
+            }
+
+            state.classes.push({ id: 'cls_' + Date.now(), name, teacherId });
+            if (!state.timetable[name]) state.timetable[name] = {};
+
+            document.getElementById('new-class-name').value = '';
+            saveState();
+            populateClassDropdowns();
+            refreshPortal();
+            showToast(`Class "${name}" created! Students can now select it during sign up.`, 'emerald');
+        }
+
+        function approveStudentRequest(studentId) {
+            const stu = state.users.find(u => u.id === studentId);
+            if (!stu) return;
+            stu.status = 'Approved';
+            stu.todayStatus = 'Present';
+            saveState();
+            refreshPortal();
+            showToast(`${stu.name} (${stu.loginId}) approved and auto-added to ${stu.className}!`, 'emerald');
+        }
+
+        function rejectStudentRequest(studentId) {
+            const stu = state.users.find(u => u.id === studentId);
+            if (!stu) return;
+            stu.status = 'Rejected';
+            saveState();
+            refreshPortal();
+            showToast(`Join request for ${stu.name} rejected.`, 'rose');
+        }
+
+        // =====================================================================
+        // PAGE 5: STUDENT PERSONAL DASHBOARD OR STAFF RECORDS + CSV
+        // =====================================================================
+        function renderRecordsPage() {
+            const role = state.currentSession.role;
+            const stuView = document.getElementById('student-personal-view');
+            const staffView = document.getElementById('staff-records-view');
+
+            if (role === 'student') {
+                stuView.classList.remove('hidden');
+                staffView.classList.add('hidden');
+                renderStudentPersonalDashboard();
+            } else {
+                stuView.classList.add('hidden');
+                staffView.classList.remove('hidden');
+                renderStaffRecordsTable();
+            }
+        }
+
+        function renderStudentPersonalDashboard() {
+            const user = getActiveUser();
+            if (!user) return;
+
+            document.getElementById('stu-dash-name').textContent = user.name;
+            document.getElementById('stu-dash-meta').textContent = `Roll No: ${user.loginId} • Chosen Class: ${user.className}`;
+
+            const badge = document.getElementById('stu-dash-badge');
+            if (user.status === 'Approved') {
+                badge.textContent = 'Approved & Active in Class';
+                badge.className = 'px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold';
+            } else {
+                badge.textContent = `Status: ${user.status} (Awaiting Teacher Approval)`;
+                badge.className = 'px-3 py-1 rounded-full bg-sky-50 border border-sky-300 text-royal-700 text-xs font-bold';
+            }
+
+            const pct = user.total > 0 ? Math.round((user.attended / user.total) * 100) : 0;
+            const missed = Math.max(0, user.total - user.attended);
+            const eligible = user.total === 0 || pct >= state.minAttendancePct;
+
+            document.getElementById('stu-dash-pct').textContent = `${pct}%`;
+            document.getElementById('stu-dash-attended').textContent = `${user.attended} / ${user.total}`;
+            document.getElementById('stu-dash-missed').textContent = missed;
+
+            const eligEl = document.getElementById('stu-dash-eligibility');
+            if (user.status !== 'Approved') {
+                eligEl.textContent = 'Pending Class Approval';
+                eligEl.className = 'text-sm font-bold text-royal-600 mt-2';
+            } else if (eligible) {
+                eligEl.textContent = `Eligible (≥ ${state.minAttendancePct}%)`;
+                eligEl.className = 'text-sm font-bold text-emerald-700 mt-2';
+            } else {
+                eligEl.textContent = `Shortage Warning (< ${state.minAttendancePct}%)`;
+                eligEl.className = 'text-sm font-bold text-rose-600 mt-2';
+            }
+
+            // Show Student's Class Lectures
+            const classTT = state.timetable[user.className] || {};
+            const lecBox = document.getElementById('stu-dash-lectures');
+            const allCards = [];
+            Object.entries(classTT).forEach(([day, slots]) => {
+                slots.forEach(s => {
+                    allCards.push(`
+                        <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 text-xs flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-royal-700">${day}</span>
+                                <span class="mx-1 text-ink-400">•</span>
+                                <span class="font-bold text-ink-900">${s.code} (${SUBJECT_FULL_FORMS[s.code] || s.code})</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-white border border-ice-300 font-semibold">${s.time} | ${s.room}</span>
+                        </div>
+                    `);
+                });
+            });
+
+            lecBox.innerHTML = allCards.length
+                ? allCards.slice(0, 8).join('')
+                : `<p class="text-xs text-ink-500">No timetable slots configured for ${user.className} yet.</p>`;
+        }
+
+        function renderStaffRecordsTable() {
+            const query = document.getElementById('rec-search').value.toLowerCase().trim();
+            const clsFilter = document.getElementById('rec-class-filter').value;
+            const shortFilter = document.getElementById('rec-shortage-filter').value;
+
+            const students = state.users.filter(u => {
+                if (u.role !== 'student' || u.status !== 'Approved') return false;
+                const pct = u.total > 0 ? Math.round((u.attended / u.total) * 100) : 100;
+                const isSafe = pct >= state.minAttendancePct;
+
+                const matchQ = u.name.toLowerCase().includes(query) || u.loginId.toLowerCase().includes(query);
+                const matchC = clsFilter === 'ALL' || u.className === clsFilter;
+                const matchS = shortFilter === 'ALL' || (shortFilter === 'SAFE' && isSafe) || (shortFilter === 'SHORTAGE' && !isSafe);
+                return matchQ && matchC && matchS;
+            });
+
+            const tbody = document.getElementById('rec-table-body');
+            if (students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-ink-500">No approved student records match this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = students.map(stu => {
+                const pct = stu.total > 0 ? Math.round((stu.attended / stu.total) * 100) : 100;
+                const isSafe = pct >= state.minAttendancePct;
+                return `
+                    <tr class="hover:bg-ice-100/60 transition-colors">
+                        <td class="py-3.5 px-5 font-mono text-xs font-bold text-royal-700">${stu.loginId}</td>
+                        <td class="py-3.5 px-5 font-semibold text-ink-900">${stu.name}</td>
+                        <td class="py-3.5 px-5 text-xs text-ink-700">${stu.className}</td>
+                        <td class="py-3.5 px-5 text-xs font-medium">${stu.attended} / ${stu.total}</td>
+                        <td class="py-3.5 px-5 font-bold text-xs ${isSafe ? 'text-emerald-700' : 'text-rose-600'}">${pct}%</td>
+                        <td class="py-3.5 px-5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isSafe ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                                ${isSafe ? 'Safe' : 'Shortage Alert'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function downloadCSVReport() {
+            const approved = state.users.filter(u => u.role === 'student' && u.status === 'Approved');
+            const headers = ['Roll No', 'Student Name', 'Division / Class', 'Today Status', 'Attended Lectures', 'Total Lectures', 'Attendance %'];
+            const rows = approved.map(s => {
+                const pct = s.total > 0 ? Math.round((s.attended / s.total) * 100) + '%' : '100%';
+                return [`"${s.loginId}"`, `"${s.name}"`, `"${s.className}"`, `"${s.todayStatus}"`, s.attended, s.total, `"${pct}"`].join(',');
+            });
+
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'BPCCS_BCA_Attendance_Report.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('CSV Attendance Report downloaded.', 'emerald');
+        }
+
+        // =====================================================================
+        // PAGE 6: OWNER CONTROL (SUPER ADMIN EXCLUSIVE)
+        // =====================================================================
+        function renderOwnerPanel() {
+            if (state.currentSession.role !== 'owner') return;
+
+            document.getElementById('owner-pass-input').value = state.ownerPassword;
+            document.getElementById('owner-college-input').value = state.collegeName;
+            document.getElementById('owner-term-input').value = state.academicTerm;
+            document.getElementById('owner-minpct-input').value = state.minAttendancePct;
+
+            const q = document.getElementById('owner-user-search').value.toLowerCase().trim();
+            const filteredUsers = state.users.filter(u =>
+                u.name.toLowerCase().includes(q) || u.loginId.toLowerCase().includes(q) || u.role.toLowerCase().includes(q)
+            );
+
+            document.getElementById('owner-users-tbody').innerHTML = filteredUsers.map(u => {
+                const isTeacher = u.role === 'teacher';
+                return `
+                    <tr class="hover:bg-ice-100/60">
+                        <td class="py-3 px-5 font-bold text-ink-900">${u.name}</td>
+                        <td class="py-3 px-5 font-mono text-xs text-royal-700 font-bold">${u.loginId}</td>
+                        <td class="py-3 px-5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isTeacher ? 'bg-royal-600 text-white' : 'bg-ice-100 text-royal-800 border border-ice-300'}">
+                                ${isTeacher ? 'Teacher' : 'Student'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-5 text-xs text-ink-600">${u.className || '-'} (${u.status})</td>
+                        <td class="py-3 px-5 text-right whitespace-nowrap space-x-1.5">
+                            <button onclick="ownerToggleUserRole('${u.id}')" class="px-2.5 py-1 rounded-lg bg-ice-100 hover:bg-ice-200 border border-ice-300 text-royal-800 text-[11px] font-bold">
+                                Make ${isTeacher ? 'Student' : 'Teacher'}
+                            </button>
+                            <button onclick="ownerResetUserPassword('${u.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-ice-100 border border-ice-300 text-ink-700 text-[11px] font-bold">
+                                Reset Pass
+                            </button>
+                            <button onclick="ownerDeleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Owner Classes Manager
+            document.getElementById('owner-classes-list').innerHTML = state.classes.map(c => {
+                const t = state.users.find(u => u.id === c.teacherId);
+                return `
+                    <div class="p-3 rounded-xl bg-ice-100 border border-ice-300 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <p class="font-bold text-ink-900">${c.name}</p>
+                            <p class="text-ink-500">Teacher: <strong class="text-royal-700">${t ? t.name : 'Unassigned'}</strong></p>
+                        </div>
+                        <button onclick="ownerDeleteClass('${c.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold hover:bg-rose-100">
+                            Delete Class
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function ownerToggleUserRole(userId) {
+            if (state.currentSession.role !== 'owner') return;
+            const u = state.users.find(x => x.id === userId);
+            if (!u) return;
+            u.role = u.role === 'teacher' ? 'student' : 'teacher';
+            if (u.role === 'teacher') u.status = 'Approved';
+            saveState();
+            refreshPortal();
+            showToast(`${u.name} role updated to ${u.role.toUpperCase()}.`, 'emerald');
+        }
+
+        function ownerResetUserPassword(userId) {
+            if (state.currentSession.role !== 'owner') return;
+            const u = state.users.find(x => x.id === userId);
+            if (!u) return;
+            u.password = u.role === 'teacher' ? 'teach123' : 'stu123';
+            saveState();
+            showToast(`Password for ${u.name} (${u.loginId}) reset to "${u.password}".`, 'royal');
+        }
+
+        function ownerDeleteUser(userId) {
+            if (state.currentSession.role !== 'owner') return;
+            state.users = state.users.filter(u => u.id !== userId);
+            saveState();
+            refreshPortal();
+            showToast('User account deleted.', 'rose');
+        }
+
+        function ownerDeleteClass(classId) {
+            if (state.currentSession.role !== 'owner') return;
+            state.classes = state.classes.filter(c => c.id !== classId);
+            saveState();
+            populateClassDropdowns();
+            refreshPortal();
+            showToast('Class / Division removed.', 'rose');
+        }
+
+        function updateOwnerPassword() {
+            if (state.currentSession.role !== 'owner') return;
+            const val = document.getElementById('owner-pass-input').value.trim();
+            if (val.length < 4) {
+                showToast('Password must be at least 4 characters.', 'rose');
+                return;
+            }
+            state.ownerPassword = val;
+            saveState();
+            showToast('Master Owner Password updated.', 'emerald');
+        }
+
+        function saveOwnerCollegeSettings() {
+            if (state.currentSession.role !== 'owner') return;
+            state.collegeName = document.getElementById('owner-college-input').value.trim() || state.collegeName;
+            state.academicTerm = document.getElementById('owner-term-input').value.trim() || state.academicTerm;
+            state.minAttendancePct = parseInt(document.getElementById('owner-minpct-input').value, 10) || 75;
+            saveState();
+            refreshPortal();
+            showToast('College settings saved.', 'emerald');
+        }
+
+        function resetDemoPortal() {
+            if (state.currentSession.role !== 'owner') return;
+            localStorage.removeItem(STORAGE_KEY);
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            state.currentSession = { role: 'owner', userId: 'master_owner' };
+            saveState();
+            populateClassDropdowns();
+            refreshPortal();
+            showToast('Default college data restored.', 'royal');
+        }
+
+        // =====================================================================
+        // TOAST HELPER & INITIALIZATION
+        // =====================================================================
+        function showToast(message, tone = 'royal') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const toneStyles = {
+                royal: 'bg-white border-royal-600 text-ink-900',
+                emerald: 'bg-white border-emerald-600 text-emerald-800',
+                rose: 'bg-white border-rose-600 text-rose-800'
+            }[tone] || 'bg-white border-royal-600 text-ink-900';
+
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border-l-4 shadow-xl text-xs font-bold transition-all duration-300 ${toneStyles}`;
+            el.textContent = message;
+            container.appendChild(el);
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function refreshPortal() {
+            syncRoleUI();
+            renderHomePage();
+            renderTimetablePage();
+            renderAttendanceRegister();
+            renderApprovalsPage();
+            renderRecordsPage();
+            renderOwnerPanel();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const todayISO = new Date().toISOString().split('T')[0];
+            document.getElementById('att-date').value = todayISO;
+
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayName = days[new Date().getDay()];
+            document.getElementById('home-day-picker').value = todayName === 'Sunday' ? 'Monday' : todayName;
+
+            populateClassDropdowns();
+            onAttendanceClassChange();
+            refreshPortal();
+        });
+    </script>
+</body>
+</html>
